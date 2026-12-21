@@ -33,3 +33,7 @@ _bak_*/
 # 工具/个人目录
 .workbuddy/
 .slidep/
+
+# 本地测试/补丁脚本与答辩 PPT（不纳入仓库）
+/_*.py
+*.pptx
