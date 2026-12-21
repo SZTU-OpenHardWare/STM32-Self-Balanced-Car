@@ -63,22 +63,20 @@
 
     <!-- 地面 -->
     <line x1="768" y1="302" x2="1168" y2="302" stroke="#334155" stroke-width="2"/>
-    <!-- 轮子 -->
-    <circle cx="880" cy="262" r="38" fill="#0B1220" stroke="#E2E8F0" stroke-width="7"/>
-    <circle cx="880" cy="262" r="8" fill="#F59E0B"/>
-    <circle cx="1082" cy="262" r="38" fill="#0B1220" stroke="#E2E8F0" stroke-width="7"/>
-    <circle cx="1082" cy="262" r="8" fill="#F59E0B"/>
+    <!-- 轮子（侧视图仅可见一个同轴车轮） -->
+    <circle cx="980" cy="262" r="38" fill="#0B1220" stroke="#E2E8F0" stroke-width="7"/>
+    <circle cx="980" cy="262" r="8" fill="#F59E0B"/>
 
     <!-- 倾角参考线与车身 -->
-    <line x1="981" y1="262" x2="981" y2="138" stroke="#475569" stroke-width="2" stroke-dasharray="4 7"/>
-    <line x1="981" y1="262" x2="1007" y2="142" stroke="#38BDF8" stroke-width="13" stroke-linecap="round"/>
+    <line x1="980" y1="262" x2="980" y2="138" stroke="#475569" stroke-width="2" stroke-dasharray="4 7"/>
+    <line x1="980" y1="262" x2="1006" y2="142" stroke="#38BDF8" stroke-width="13" stroke-linecap="round"/>
     <!-- 控制板（随车身倾斜） -->
-    <g transform="rotate(12.2 1007 142)">
+    <g transform="rotate(12.2 1006 142)">
       <rect x="950" y="130" width="114" height="17" rx="6" fill="#F59E0B"/>
       <rect x="1002" y="123" width="26" height="8" rx="2" fill="#FDE68A"/>
     </g>
     <!-- 倾角 θ -->
-    <path d="M981 190 A72 72 0 0 1 996.2 191.6" fill="none" stroke="#94A3B8" stroke-width="2.2"/>
-    <text x="1006" y="186" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-style="italic" fill="#CBD5E1">θ</text>
+    <path d="M980 190 A72 72 0 0 1 995.2 191.6" fill="none" stroke="#94A3B8" stroke-width="2.2"/>
+    <text x="1004" y="186" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-style="italic" fill="#CBD5E1">θ</text>
   </g>
 </svg>

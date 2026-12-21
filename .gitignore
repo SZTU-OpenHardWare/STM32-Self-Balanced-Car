@@ -34,6 +34,10 @@ _bak_*/
 .workbuddy/
 .slidep/
 
+# Office 临时锁文件
+~$*
+
 # 本地测试/补丁脚本与答辩 PPT（不纳入仓库）
 /_*.py
 *.pptx
+/_已移除文件/
