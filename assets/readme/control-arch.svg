@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 566" width="100%" role="img" aria-label="控制架构：位置环、速度环、直立环、角速度环、电流环串级；无编码器两段式测速（HF+EMF 与 EMF+PLL）；LSM6DS3 姿态与 INA240 电流采样反馈">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="566" rx="24" fill="#0B1220"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="564.5" rx="24" fill="none" stroke="#1F2D42" stroke-width="1.5"/>
+
+  <g font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+
+    <!-- ============ 控制链（四环串级） ============ -->
+    <text x="20" y="46" font-size="18" font-weight="600" fill="#7D8FA6">控制链 · 四环串级</text>
+
+    <!-- 给定 -->
+    <rect x="20" y="70" width="112" height="104" rx="14" fill="#132033" stroke="#33475F" stroke-width="1.5"/>
+    <text x="76" y="114" text-anchor="middle" font-size="21" font-weight="700" fill="#E2E8F0">给定</text>
+    <text x="76" y="144" text-anchor="middle" font-size="18" fill="#9FB3C8">摇杆 · 按键</text>
+
+    <!-- 限速斜坡 -->
+    <rect x="150" y="70" width="122" height="104" rx="14" fill="#132033" stroke="#33475F" stroke-width="1.5"/>
+    <text x="211" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#E2E8F0">限速斜坡</text>
+    <text x="211" y="144" text-anchor="middle" font-size="18" fill="#9FB3C8">100 rpm/s</text>
+
+    <!-- 速度环 -->
+    <rect x="290" y="70" width="130" height="104" rx="14" fill="#102A43" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="355" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#E0F2FE">速度环 PI</text>
+    <text x="355" y="144" text-anchor="middle" font-size="18" fill="#9FC7E3">50 ms</text>
+
+    <!-- 直立环 + 角速度环 -->
+    <rect x="438" y="70" width="214" height="104" rx="14" fill="#102A43" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="545" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#E0F2FE">直立环 + 角速度环</text>
+    <text x="545" y="144" text-anchor="middle" font-size="18" fill="#9FC7E3">PD · 1 ms · 超前校正</text>
+
+    <!-- 电流环 -->
+    <rect x="670" y="70" width="136" height="104" rx="14" fill="#102A43" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="738" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#E0F2FE">电流环 PI</text>
+    <text x="738" y="144" text-anchor="middle" font-size="18" fill="#9FC7E3">20 kHz</text>
+
+    <!-- 驱动 -->
+    <rect x="824" y="70" width="136" height="104" rx="14" fill="#2B1C0E" stroke="#F59E0B" stroke-width="1.6"/>
+    <text x="892" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#FDE68A">TB6612</text>
+    <text x="892" y="144" text-anchor="middle" font-size="18" fill="#E0B36A">PWM 20 kHz</text>
+
+    <!-- 电机 -->
+    <rect x="978" y="70" width="130" height="104" rx="14" fill="#2B1C0E" stroke="#F59E0B" stroke-width="1.6"/>
+    <text x="1043" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#FDE68A">电机</text>
+    <text x="1043" y="144" text-anchor="middle" font-size="18" fill="#E0B36A">M1 · M2</text>
+
+    <!-- 主链箭头 -->
+    <g stroke="#94A3B8" stroke-width="2.4" fill="none">
+      <line x1="132" y1="122" x2="148" y2="122" marker-end="url(#ah)"/>
+      <line x1="272" y1="122" x2="288" y2="122" marker-end="url(#ah)"/>
+      <line x1="420" y1="122" x2="436" y2="122" marker-end="url(#ah)"/>
+      <line x1="652" y1="122" x2="668" y2="122" marker-end="url(#ah)"/>
+      <line x1="806" y1="122" x2="822" y2="122" marker-end="url(#ah)"/>
+      <line x1="960" y1="122" x2="976" y2="122" marker-end="url(#ah)"/>
+    </g>
+
+    <!-- ============ 感知与反馈 ============ -->
+    <text x="20" y="300" font-size="18" font-weight="600" fill="#7D8FA6">感知与反馈</text>
+
+    <!-- 位置环 -->
+    <rect x="170" y="316" width="150" height="104" rx="14" fill="#0F2A22" stroke="#34D399" stroke-width="1.6"/>
+    <text x="245" y="360" text-anchor="middle" font-size="20" font-weight="700" fill="#D1FAE5">位置环 PD</text>
+    <text x="245" y="390" text-anchor="middle" font-size="18" fill="#8FD3BD">50 ms · 抑制漂移</text>
+
+    <!-- 无编码器测速 -->
+    <rect x="380" y="316" width="240" height="104" rx="14" fill="#0F2A22" stroke="#34D399" stroke-width="1.6"/>
+    <text x="500" y="360" text-anchor="middle" font-size="20" font-weight="700" fill="#D1FAE5">无编码器测速</text>
+    <text x="500" y="390" text-anchor="middle" font-size="18" fill="#8FD3BD">HF+EMF ↔ EMF+PLL</text>
+
+    <!-- LSM6DS3 -->
+    <rect x="680" y="316" width="220" height="104" rx="14" fill="#0F2A22" stroke="#34D399" stroke-width="1.6"/>
+    <text x="790" y="360" text-anchor="middle" font-size="20" font-weight="700" fill="#D1FAE5">LSM6DS3 姿态</text>
+    <text x="790" y="390" text-anchor="middle" font-size="18" fill="#8FD3BD">1 kHz · θ / ω / ωz</text>
+
+    <!-- INA240 -->
+    <rect x="930" y="316" width="190" height="104" rx="14" fill="#0F2A22" stroke="#34D399" stroke-width="1.6"/>
+    <text x="1025" y="360" text-anchor="middle" font-size="19" font-weight="700" fill="#D1FAE5">INA240 电流采样</text>
+    <text x="1025" y="390" text-anchor="middle" font-size="18" fill="#8FD3BD">20 kHz · I_L / I_R</text>
+
+    <!-- 反馈箭头 -->
+    <g stroke="#34D399" stroke-width="2.4" fill="none">
+      <polyline points="245,316 245,252 340,252 340,176" marker-end="url(#ahg)"/>
+      <polyline points="500,316 500,278 370,278 370,176" marker-end="url(#ahg)"/>
+      <polyline points="790,316 790,292 545,292 545,176" marker-end="url(#ahg)"/>
+      <polyline points="1025,316 1025,236 738,236 738,176" marker-end="url(#ahg)"/>
+    </g>
+
+    <!-- ============ 注脚 ============ -->
+    <line x1="20" y1="452" x2="1180" y2="452" stroke="#1B2A3D" stroke-width="1.5"/>
+    <text x="20" y="490" font-size="18" fill="#94A3B8">节拍：直立环 / 角速度环 / 转向环 1 ms（TIM1 中断） · 速度环 / 位置环 50 ms · 电流环 20 kHz（DMA 中断）</text>
+    <text x="20" y="520" font-size="18" fill="#94A3B8">测速两段式：低速段 500 Hz 注入 + EMF（在线估计 R），高速段 EMF + 正交 PLL；220 / 200 rpm 迟滞切换，失锁自动回退。</text>
+    <text x="20" y="550" font-size="18" fill="#94A3B8">转向环：1 ms，反馈为 Z 轴偏航角速度（来自 LSM6DS3），输出左右轮差速。</text>
+  </g>
+</svg>
